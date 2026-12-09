@@ -1,0 +1,4 @@
+evaluation_window,Coverage_80_pct,Mean_Interval_Width,Pinball_Loss
+Rolling_Q4_2025,60.05,545.93,92.31
+Holdout_Jan2026,69.2,558.64,78.66
+All_Eval_Oct25_Jan26,62.34,549.11,88.89

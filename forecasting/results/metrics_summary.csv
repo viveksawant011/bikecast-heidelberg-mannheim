@@ -1,0 +1,13 @@
+evaluation_window,model,MAE,RMSE,WAPE_pct,MAE_Reduction_vs_Naive_pct
+Rolling_Q4_2025,Naive_LastWeek,429.13,903.61,22.26,0.0
+Rolling_Q4_2025,MovingAvg_7d,583.57,1035.59,30.27,-35.99
+Rolling_Q4_2025,Ridge_CalendarWeather,565.3,1032.2,29.32,-31.73
+Rolling_Q4_2025,ETS_PerSite,430.92,833.07,22.35,-0.42
+Rolling_Q4_2025,GBDT_Global,254.13,546.05,13.18,40.78
+Rolling_Q4_2025,Quantile_q50,258.31,541.47,13.4,39.81
+Holdout_Jan2026,Naive_LastWeek,416.0,867.81,28.7,0.0
+Holdout_Jan2026,MovingAvg_7d,435.12,824.12,30.02,-4.6
+Holdout_Jan2026,Ridge_CalendarWeather,487.58,980.21,33.64,-17.21
+Holdout_Jan2026,ETS_PerSite,982.3,1687.84,67.77,-136.13
+Holdout_Jan2026,GBDT_Global,225.46,384.72,15.56,45.8
+Holdout_Jan2026,Quantile_q50,257.55,583.69,17.77,38.09

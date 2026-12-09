@@ -1,0 +1,21 @@
+dimension,regime,n_site_days,model,MAE,RMSE,WAPE_pct
+day_regime,Public Holiday,169,Naive_LastWeek,998.18,1932.82,165.05
+day_regime,Public Holiday,169,Ridge_CalendarWeather,844.83,1619.87,139.7
+day_regime,Public Holiday,169,ETS_PerSite,974.87,1657.44,161.2
+day_regime,Public Holiday,169,GBDT_Global,363.7,708.71,60.14
+day_regime,Weekend,959,Naive_LastWeek,283.37,537.32,26.71
+day_regime,Weekend,959,Ridge_CalendarWeather,595.85,1128.02,56.16
+day_regime,Weekend,959,ETS_PerSite,427.58,779.81,40.3
+day_regime,Weekend,959,GBDT_Global,166.33,289.12,15.68
+day_regime,Workday,2348,Naive_LastWeek,442.84,893.57,20.13
+day_regime,Workday,2348,Ridge_CalendarWeather,503.91,911.02,22.9
+day_regime,Workday,2348,ETS_PerSite,597.44,1174.62,27.15
+day_regime,Workday,2348,GBDT_Global,271.49,561.68,12.34
+weather_regime,Dry (<1mm),2570,Naive_LastWeek,425.06,937.12,22.22
+weather_regime,Dry (<1mm),2570,Ridge_CalendarWeather,566.88,1058.93,29.63
+weather_regime,Dry (<1mm),2570,ETS_PerSite,585.67,1155.83,30.61
+weather_regime,Dry (<1mm),2570,GBDT_Global,244.62,527.09,12.79
+weather_regime,Rainy (>=1mm),906,Naive_LastWeek,428.08,762.02,28.33
+weather_regime,Rainy (>=1mm),906,Ridge_CalendarWeather,486.2,898.01,32.18
+weather_regime,Rainy (>=1mm),906,ETS_PerSite,521.42,970.7,34.51
+weather_regime,Rainy (>=1mm),906,GBDT_Global,253.58,460.1,16.78

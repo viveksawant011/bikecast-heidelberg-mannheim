@@ -1,0 +1,117 @@
+site_id,site_name,city,n_days,mean_daily_bikes,model,MAE,RMSE,WAPE_pct
+100012161,Plöck,Heidelberg,123,3286.9,Naive_LastWeek,726.96,1008.9,22.12
+100012161,Plöck,Heidelberg,123,3286.9,Ridge_CalendarWeather,868.32,1033.81,26.42
+100012161,Plöck,Heidelberg,123,3286.9,ETS_PerSite,1172.89,1425.73,35.68
+100012161,Plöck,Heidelberg,123,3286.9,GBDT_Global,434.95,591.83,13.23
+100013034,Mannheimer Straße,Heidelberg,123,1614.2,Naive_LastWeek,409.93,583.58,25.4
+100013034,Mannheimer Straße,Heidelberg,123,1614.2,Ridge_CalendarWeather,332.58,468.99,20.6
+100013034,Mannheimer Straße,Heidelberg,123,1614.2,ETS_PerSite,543.89,683.95,33.7
+100013034,Mannheimer Straße,Heidelberg,123,1614.2,GBDT_Global,241.57,332.49,14.97
+100013246,Renzstraße,Mannheim,123,3034.0,Naive_LastWeek,626.8,931.86,20.66
+100013246,Renzstraße,Mannheim,123,3034.0,Ridge_CalendarWeather,762.34,975.35,25.13
+100013246,Renzstraße,Mannheim,123,3034.0,ETS_PerSite,805.98,1114.5,26.56
+100013246,Renzstraße,Mannheim,123,3034.0,GBDT_Global,325.11,485.79,10.72
+100026599,Jungbuschbrücke,Mannheim,123,873.5,Naive_LastWeek,184.59,275.65,21.13
+100026599,Jungbuschbrücke,Mannheim,123,873.5,Ridge_CalendarWeather,229.28,311.63,26.25
+100026599,Jungbuschbrücke,Mannheim,123,873.5,ETS_PerSite,251.05,342.89,28.74
+100026599,Jungbuschbrücke,Mannheim,123,873.5,GBDT_Global,113.44,168.44,12.99
+100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Mannheim,123,56.9,Naive_LastWeek,19.37,26.18,34.06
+100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Mannheim,123,56.9,Ridge_CalendarWeather,111.3,157.8,195.77
+100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Mannheim,123,56.9,ETS_PerSite,20.58,27.57,36.19
+100037257,Kurt-Schumacher-Brücke Süd (Hafenstr.),Mannheim,123,56.9,GBDT_Global,39.81,64.34,70.02
+100042618,Lindenhofüberführung,Mannheim,123,1247.5,Naive_LastWeek,279.22,408.87,22.38
+100042618,Lindenhofüberführung,Mannheim,123,1247.5,Ridge_CalendarWeather,260.26,348.77,20.86
+100042618,Lindenhofüberführung,Mannheim,123,1247.5,ETS_PerSite,330.34,452.32,26.48
+100042618,Lindenhofüberführung,Mannheim,123,1247.5,GBDT_Global,155.82,227.64,12.49
+100042619,Neckarauer Übergang -Schwetzinger Str.,Mannheim,123,854.9,Naive_LastWeek,188.98,273.72,22.1
+100042619,Neckarauer Übergang -Schwetzinger Str.,Mannheim,123,854.9,Ridge_CalendarWeather,234.91,301.65,27.48
+100042619,Neckarauer Übergang -Schwetzinger Str.,Mannheim,123,854.9,ETS_PerSite,225.84,299.67,26.42
+100042619,Neckarauer Übergang -Schwetzinger Str.,Mannheim,123,854.9,GBDT_Global,108.95,158.63,12.74
+100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Mannheim,123,992.0,Naive_LastWeek,241.49,351.91,24.34
+100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Mannheim,123,992.0,Ridge_CalendarWeather,229.42,330.53,23.13
+100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Mannheim,123,992.0,ETS_PerSite,335.22,431.31,33.79
+100042620,Schlosspark Lindenhof (Richtung Jugendherberge),Mannheim,123,992.0,GBDT_Global,140.0,204.39,14.11
+100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Mannheim,123,971.3,Naive_LastWeek,214.23,321.19,22.06
+100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Mannheim,123,971.3,Ridge_CalendarWeather,206.58,301.97,21.27
+100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Mannheim,123,971.3,ETS_PerSite,293.9,438.77,30.26
+100042621,Kurt-Schumacher-Brücke Nord (Akademiestr),Mannheim,123,971.3,GBDT_Global,132.88,194.67,13.68
+100043759,Konrad-Adenauer-Brücke,Mannheim,123,1478.7,Naive_LastWeek,442.68,642.78,29.94
+100043759,Konrad-Adenauer-Brücke,Mannheim,123,1478.7,Ridge_CalendarWeather,551.75,714.96,37.31
+100043759,Konrad-Adenauer-Brücke,Mannheim,123,1478.7,ETS_PerSite,587.31,739.72,39.72
+100043759,Konrad-Adenauer-Brücke,Mannheim,123,1478.7,GBDT_Global,241.69,345.1,16.35
+100043761,Kurpfalzbrücke,Mannheim,123,3087.4,Naive_LastWeek,602.02,888.91,19.5
+100043761,Kurpfalzbrücke,Mannheim,123,3087.4,Ridge_CalendarWeather,922.28,1144.67,29.87
+100043761,Kurpfalzbrücke,Mannheim,123,3087.4,ETS_PerSite,674.03,923.42,21.83
+100043761,Kurpfalzbrücke,Mannheim,123,3087.4,GBDT_Global,303.58,430.03,9.83
+100048811,Ernst-Walz-Brücke Querschnitt,Heidelberg,123,7977.0,Naive_LastWeek,1699.07,2682.89,21.3
+100048811,Ernst-Walz-Brücke Querschnitt,Heidelberg,123,7977.0,Ridge_CalendarWeather,3269.97,3688.09,40.99
+100048811,Ernst-Walz-Brücke Querschnitt,Heidelberg,123,7977.0,ETS_PerSite,2690.65,3734.68,33.73
+100048811,Ernst-Walz-Brücke Querschnitt,Heidelberg,123,7977.0,GBDT_Global,1133.28,1697.21,14.21
+100048812,Thedor-Heuss-Brücke Querschnitt,Heidelberg,123,7432.4,Naive_LastWeek,1700.01,2498.42,22.87
+100048812,Thedor-Heuss-Brücke Querschnitt,Heidelberg,123,7432.4,Ridge_CalendarWeather,2106.93,2541.81,28.35
+100048812,Thedor-Heuss-Brücke Querschnitt,Heidelberg,123,7432.4,ETS_PerSite,2207.81,2873.45,29.71
+100048812,Thedor-Heuss-Brücke Querschnitt,Heidelberg,123,7432.4,GBDT_Global,1008.82,1386.99,13.57
+100048813,Rohrbacher Straße Querschnitt,Heidelberg,123,2041.5,Naive_LastWeek,614.4,846.24,30.09
+100048813,Rohrbacher Straße Querschnitt,Heidelberg,123,2041.5,Ridge_CalendarWeather,490.73,690.01,24.04
+100048813,Rohrbacher Straße Querschnitt,Heidelberg,123,2041.5,ETS_PerSite,741.1,903.88,36.3
+100048813,Rohrbacher Straße Querschnitt,Heidelberg,123,2041.5,GBDT_Global,311.28,428.65,15.25
+100048814,Liebermannstraße,Heidelberg,123,4195.5,Naive_LastWeek,1021.23,1437.14,24.34
+100048814,Liebermannstraße,Heidelberg,123,4195.5,Ridge_CalendarWeather,985.16,1299.55,23.48
+100048814,Liebermannstraße,Heidelberg,123,4195.5,ETS_PerSite,1380.6,1684.42,32.91
+100048814,Liebermannstraße,Heidelberg,123,4195.5,GBDT_Global,486.59,679.22,11.6
+100049883,Schlierbacher Landstraße,Heidelberg,123,524.8,Naive_LastWeek,182.16,249.28,34.71
+100049883,Schlierbacher Landstraße,Heidelberg,123,524.8,Ridge_CalendarWeather,280.05,344.51,53.36
+100049883,Schlierbacher Landstraße,Heidelberg,123,524.8,ETS_PerSite,207.61,243.82,39.56
+100049883,Schlierbacher Landstraße,Heidelberg,123,524.8,GBDT_Global,107.3,142.51,20.45
+100049901,Ziegelhäuser Landstraße,Heidelberg,123,514.3,Naive_LastWeek,161.03,221.93,31.31
+100049901,Ziegelhäuser Landstraße,Heidelberg,123,514.3,Ridge_CalendarWeather,197.79,253.34,38.46
+100049901,Ziegelhäuser Landstraße,Heidelberg,123,514.3,ETS_PerSite,180.65,221.91,35.13
+100049901,Ziegelhäuser Landstraße,Heidelberg,123,514.3,GBDT_Global,100.34,139.76,19.51
+100050750,Kurfürstenanlage Querschnitt,Heidelberg,123,1035.8,Naive_LastWeek,246.37,352.97,23.79
+100050750,Kurfürstenanlage Querschnitt,Heidelberg,123,1035.8,Ridge_CalendarWeather,280.43,374.23,27.07
+100050750,Kurfürstenanlage Querschnitt,Heidelberg,123,1035.8,ETS_PerSite,262.1,335.49,25.31
+100050750,Kurfürstenanlage Querschnitt,Heidelberg,123,1035.8,GBDT_Global,141.59,196.46,13.67
+100056769,Hardtstraße,Heidelberg,123,1474.4,Naive_LastWeek,384.78,546.35,26.1
+100056769,Hardtstraße,Heidelberg,123,1474.4,Ridge_CalendarWeather,287.79,422.62,19.52
+100056769,Hardtstraße,Heidelberg,123,1474.4,ETS_PerSite,512.47,622.96,34.76
+100056769,Hardtstraße,Heidelberg,123,1474.4,GBDT_Global,206.99,294.8,14.04
+100056770,Bahnstadtpromenade,Heidelberg,123,3334.0,Naive_LastWeek,842.39,1170.23,25.27
+100056770,Bahnstadtpromenade,Heidelberg,123,3334.0,Ridge_CalendarWeather,763.27,1005.64,22.89
+100056770,Bahnstadtpromenade,Heidelberg,123,3334.0,ETS_PerSite,1126.03,1350.74,33.77
+100056770,Bahnstadtpromenade,Heidelberg,123,3334.0,GBDT_Global,425.75,603.49,12.77
+100059184,Berliner Straße Querschnitt,Heidelberg,123,660.2,Naive_LastWeek,142.63,210.0,21.6
+100059184,Berliner Straße Querschnitt,Heidelberg,123,660.2,Ridge_CalendarWeather,226.93,293.91,34.37
+100059184,Berliner Straße Querschnitt,Heidelberg,123,660.2,ETS_PerSite,212.78,284.98,32.23
+100059184,Berliner Straße Querschnitt,Heidelberg,123,660.2,GBDT_Global,99.89,142.8,15.13
+100059187,Eppelheimer Str. Querschnitt,Heidelberg,123,1224.0,Naive_LastWeek,196.83,305.78,16.08
+100059187,Eppelheimer Str. Querschnitt,Heidelberg,123,1224.0,Ridge_CalendarWeather,246.8,325.27,20.16
+100059187,Eppelheimer Str. Querschnitt,Heidelberg,123,1224.0,ETS_PerSite,240.16,339.83,19.62
+100059187,Eppelheimer Str. Querschnitt,Heidelberg,123,1224.0,GBDT_Global,131.8,193.14,10.77
+300033853,Feudenheimstr. stadtauswärts,Mannheim,123,458.6,Naive_LastWeek,137.65,200.2,30.01
+300033853,Feudenheimstr. stadtauswärts,Mannheim,123,458.6,Ridge_CalendarWeather,228.91,285.17,49.91
+300033853,Feudenheimstr. stadtauswärts,Mannheim,123,458.6,ETS_PerSite,169.15,222.64,36.88
+300033853,Feudenheimstr. stadtauswärts,Mannheim,123,458.6,GBDT_Global,82.51,115.81,17.99
+300033855,Feudenheimerstr. stadteinwärts,Mannheim,123,302.4,Naive_LastWeek,94.99,126.03,31.41
+300033855,Feudenheimerstr. stadteinwärts,Mannheim,123,302.4,Ridge_CalendarWeather,172.47,213.43,57.03
+300033855,Feudenheimerstr. stadteinwärts,Mannheim,123,302.4,ETS_PerSite,97.92,117.51,32.38
+300033855,Feudenheimerstr. stadteinwärts,Mannheim,123,302.4,GBDT_Global,65.73,98.4,21.74
+300034898,Luzenbergstr.,Mannheim,123,517.7,Naive_LastWeek,133.79,183.3,25.84
+300034898,Luzenbergstr.,Mannheim,123,517.7,Ridge_CalendarWeather,195.34,250.28,37.73
+300034898,Luzenbergstr.,Mannheim,123,517.7,ETS_PerSite,153.43,196.77,29.64
+300034898,Luzenbergstr.,Mannheim,123,517.7,GBDT_Global,90.87,125.06,17.55
+300034900,Theodor-Heuss-Anlage. RI. IN.,Mannheim,123,399.8,Naive_LastWeek,106.88,151.52,26.73
+300034900,Theodor-Heuss-Anlage. RI. IN.,Mannheim,123,399.8,Ridge_CalendarWeather,176.81,217.91,44.23
+300034900,Theodor-Heuss-Anlage. RI. IN.,Mannheim,123,399.8,ETS_PerSite,128.79,154.59,32.22
+300034900,Theodor-Heuss-Anlage. RI. IN.,Mannheim,123,399.8,GBDT_Global,71.84,103.49,17.97
+300034901,Theodor-Heuss-Anlage. RI. AUS,Mannheim,123,228.1,Naive_LastWeek,55.99,76.94,24.54
+300034901,Theodor-Heuss-Anlage. RI. AUS,Mannheim,123,228.1,Ridge_CalendarWeather,154.21,188.05,67.6
+300034901,Theodor-Heuss-Anlage. RI. AUS,Mannheim,123,228.1,ETS_PerSite,63.33,81.19,27.76
+300034901,Theodor-Heuss-Anlage. RI. AUS,Mannheim,123,228.1,GBDT_Global,53.98,76.06,23.66
+300034976,Fernmeldeturm.,Mannheim,123,1284.5,Naive_LastWeek,377.69,518.57,29.4
+300034976,Fernmeldeturm.,Mannheim,123,1284.5,Ridge_CalendarWeather,410.72,534.05,31.98
+300034976,Fernmeldeturm.,Mannheim,123,1284.5,ETS_PerSite,455.17,545.57,35.44
+300034976,Fernmeldeturm.,Mannheim,123,1284.5,GBDT_Global,207.32,283.31,16.14
+300040059,B38. Ri. IN,Mannheim,32,0.8,Naive_LastWeek,1.41,2.17,180.0
+300040059,B38. Ri. IN,Mannheim,32,0.8,Ridge_CalendarWeather,932.08,1042.05,119306.3
+300040059,B38. Ri. IN,Mannheim,32,0.8,ETS_PerSite,27.35,52.9,3501.38
+300040059,B38. Ri. IN,Mannheim,32,0.8,GBDT_Global,59.1,90.64,7565.06
