@@ -15,3 +15,8 @@ tableauhyperapi
 
 # Tests
 pytest>=8.0
+
+# Forecasting extension (BikeCast)
+scikit-learn>=1.4
+statsmodels>=0.14
+lightgbm>=4.3

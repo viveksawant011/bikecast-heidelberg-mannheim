@@ -6,6 +6,11 @@
 
 > **Key question:** Can this data be trusted, reused and fed into an AI model — and how do we prove it?
 
+## BikeCast Extension
+
+> **Extension by Vivek Sawant**, built on the group's FAIR data product ([DOI: 10.5281/zenodo.24058367](https://doi.org/10.5281/zenodo.24058367)).  
+> All forecasting models, rolling-origin backtests, quantile uncertainty intervals, and evaluation artifacts live in [`forecasting/`](forecasting/).
+
 ## Problem statement
 
 How strongly do weather and calendar effects (weekday, holidays, semester) drive daily bicycle traffic in **Heidelberg and Mannheim** — and can this data be trusted enough to train a model that forecasts daily bike counts per counting site?
@@ -14,23 +19,23 @@ How strongly do weather and calendar effects (weekday, holidays, semester) drive
 
 ## Team
 
-| Name | Role | Part |
-|---|---|---|
-| Jasmeet Kaur | Group lead + Data Engineer | Dataset, architecture, conclusion, final ZIP |
-| Yash Chinnannavar | Data Quality Analyst | Profiling (quality KPIs, issues) |
-| Vivek Sawant | Tableau Prep lead | Cleaning and transformation flow |
-| Shashank Kenkere Sridhar | Pipeline Engineer | Python cleaning functions, tests |
-| Keshav Sain | FAIR and Governance lead | FAIR score, metadata, data dictionary, governance |
+| Name                     | Role                       | Part                                              |
+| ------------------------ | -------------------------- | ------------------------------------------------- |
+| Jasmeet Kaur             | Group lead + Data Engineer | Dataset, architecture, conclusion, final ZIP      |
+| Yash Chinnannavar        | Data Quality Analyst       | Profiling (quality KPIs, issues)                  |
+| Vivek Sawant             | Tableau Prep lead          | Cleaning and transformation flow                  |
+| Shashank Kenkere Sridhar | Pipeline Engineer          | Python cleaning functions, tests                  |
+| Keshav Sain              | FAIR and Governance lead   | FAIR score, metadata, data dictionary, governance |
 
 Task tracking: see **[TASKS.md](TASKS.md)**.
 
 ## Data sources
 
-| Table | Source | Licence |
-|---|---|---|
-| Counter sites | [MobiData BW — Eco-Counter bike counts](https://mobidata-bw.de/en/dataset/eco-counter-fahrradzahler) | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
-| Daily bike counts | MobiData BW, monthly files `fahrradzaehler_tageswerten_{yyyymm}.csv.gz` | Datenlizenz Deutschland – Namensnennung 2.0 |
-| Daily weather | [Deutscher Wetterdienst (DWD), Climate Data Center](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/) | [CC BY 4.0](https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf) |
+| Table             | Source                                                                                                                                      | Licence                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Counter sites     | [MobiData BW — Eco-Counter bike counts](https://mobidata-bw.de/en/dataset/eco-counter-fahrradzahler)                                        | [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
+| Daily bike counts | MobiData BW, monthly files `fahrradzaehler_tageswerten_{yyyymm}.csv.gz`                                                                     | Datenlizenz Deutschland – Namensnennung 2.0                                        |
+| Daily weather     | [Deutscher Wetterdienst (DWD), Climate Data Center](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/) | [CC BY 4.0](https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf)      |
 
 **Scope:** Heidelberg + Mannheim · one year (2025) · daily values.
 **Download date:** 2 Nov 2026 (run `python src/download.py`, log in `data/raw/download_log.json`)
@@ -100,15 +105,15 @@ The flow `tableau/flow.tflx` is packaged (data included). Its Script step calls 
 
 Python (`data/processed/2025/`) and Tableau (`data/processed/*.hyper`) must give the same numbers:
 
-| Check | Result |
-|---|---|
-| Rows Heidelberg + Mannheim (raw → filtered) | 57,341 → 10,839 |
-| Missing site-days added as NULL rows (`is_missing`) | 35 → **10,874 daily rows** |
-| Sensor outages (≥ 3 zero days) set to NULL (`is_outage`) | 77 |
-| Single zero days kept (`is_zero`) / outliers flagged (`is_outlier`) | 20 / 10 |
-| Weather days 2025 (245 duplicate days removed) | 365 |
-| Weekly rows (site × Monday week) | 1,580 |
-| Tests (`pytest`) | 15 passed |
+| Check                                                               | Result                     |
+| ------------------------------------------------------------------- | -------------------------- |
+| Rows Heidelberg + Mannheim (raw → filtered)                         | 57,341 → 10,839            |
+| Missing site-days added as NULL rows (`is_missing`)                 | 35 → **10,874 daily rows** |
+| Sensor outages (≥ 3 zero days) set to NULL (`is_outage`)            | 77                         |
+| Single zero days kept (`is_zero`) / outliers flagged (`is_outlier`) | 20 / 10                    |
+| Weather days 2025 (245 duplicate days removed)                      | 365                        |
+| Weekly rows (site × Monday week)                                    | 1,580                      |
+| Tests (`pytest`)                                                    | 15 passed                  |
 
 Checksums of every output file are in `docs/cleaning_log_2025.md`.
 
@@ -122,6 +127,6 @@ Checksums of every output file are in `docs/cleaning_log_2025.md`.
 
 ## How to cite
 
-Kaur, J., Chinnannavar, Y., Sawant, V., Kenkere Sridhar, S., & Sain, K. (2026). *Bike counts and weather, Heidelberg + Mannheim 2025: a FAIR, AI-ready data product* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24058367
+Kaur, J., Chinnannavar, Y., Sawant, V., Kenkere Sridhar, S., & Sain, K. (2026). _Bike counts and weather, Heidelberg + Mannheim 2025: a FAIR, AI-ready data product_ [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24058367
 
 Please also credit the sources: MobiData BW / NVBW (Datenlizenz Deutschland – Namensnennung 2.0) and Deutscher Wetterdienst (CC BY 4.0).
