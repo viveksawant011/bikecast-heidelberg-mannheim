@@ -1,22 +1,22 @@
 # Data handling
-pandas>=2.2
-numpy>=1.26
-requests>=2.31
+pandas=2.3.3
+numpy==2.2.6
+requests==2.34.2
 
 # Profiling and charts
-matplotlib>=3.8
-jupyter>=1.0
+matplotlib==3.10.9
+jupyter==1.1.1
 
 # German public holidays (calculated field)
-holidays>=0.50
+holidays==0.107
 
 # Read Tableau .hyper outputs (compare_tableau_python.py)
-tableauhyperapi
+tableauhyperapi==0.0.27579
 
 # Tests
-pytest>=8.0
+pytest==8.4.2
 
 # Forecasting extension (BikeCast)
-scikit-learn>=1.4
-statsmodels>=0.14
-lightgbm>=4.3
+scikit-learn==1.7.2
+statsmodels==0.15.0
+lightgbm==4.7.0

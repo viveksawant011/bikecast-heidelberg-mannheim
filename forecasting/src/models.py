@@ -84,6 +84,8 @@ def _make_gbdt(objective: str = "regression", alpha: float | None = None):
             "subsample_for_bin": 50000,
             "min_child_samples": 20,
             "random_state": 42,
+            "deterministic": True,
+            "n_jobs": 1,
             "verbose": -1,
         }
         if objective == "quantile" and alpha is not None:
