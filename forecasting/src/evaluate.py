@@ -107,7 +107,7 @@ def evaluate_by_regime(pred_df: pd.DataFrame, model_cols: list[str]) -> pd.DataF
 
 def plot_forecast_vs_actual(pred_df: pd.DataFrame, out_path: Path) -> str:
     """
-    Plot daily actuals vs. GBDT forecast and 80% prediction interval [q10, q90]
+    Plot daily actuals vs. GBDT forecast and conformalized 80% prediction interval [cqr_q10, cqr_q90]
     for the busiest counter site across the evaluation period.
     """
     busiest_id = pred_df.groupby("site_id")["bikes_total"].mean().idxmax()
@@ -118,11 +118,11 @@ def plot_forecast_vs_actual(pred_df: pd.DataFrame, out_path: Path) -> str:
     fig, ax = plt.subplots(figsize=(12, 4.5), dpi=150)
     ax.fill_between(
         site_df["date"],
-        site_df["q10"],
-        site_df["q90"],
+        site_df["cqr_q10"],
+        site_df["cqr_q90"],
         color="#3b82f6",
         alpha=0.22,
-        label="80% Quantile Interval (q10–q90)",
+        label="Conformalized 80% Interval (CQR)",
     )
     ax.plot(
         site_df["date"],
@@ -140,9 +140,14 @@ def plot_forecast_vs_actual(pred_df: pd.DataFrame, out_path: Path) -> str:
         label="GBDT Forecast",
     )
 
-    # Mark transition into Jan 2026 hold-out if present
     if (site_df["date"] >= "2026-01-01").any():
-        ax.axvline(pd.Timestamp("2026-01-01"), color="#dc2626", linestyle=":", linewidth=1.2, label="Jan 2026 Hold-Out Start")
+        ax.axvline(
+            pd.Timestamp("2026-01-01"),
+            color="#dc2626",
+            linestyle=":",
+            linewidth=1.2,
+            label="Jan 2026 Hold-Out Start",
+        )
 
     ax.set_title(f"BikeCast Forecast vs. Actual — {site_name} ({city})", fontsize=12, fontweight="bold")
     ax.set_ylabel("Daily Bicycles")
@@ -178,44 +183,55 @@ def plot_error_by_site(site_metrics_df: pd.DataFrame, out_path: Path) -> None:
 
 
 def plot_quantile_coverage(pred_df: pd.DataFrame, out_path: Path) -> None:
-    """Plot empirical 80% interval coverage across sites and weather/day regimes against 80% target."""
+    """Plot empirical 80% interval coverage (CQR by site, and Raw vs. CQR by regime)."""
     df = pred_df.copy()
-    df["covered"] = ((df["bikes_total"] >= df["q10"]) & (df["bikes_total"] <= df["q90"])).astype(float) * 100.0
+    df["raw_covered"] = ((df["bikes_total"] >= df["q10"]) & (df["bikes_total"] <= df["q90"])).astype(float) * 100.0
+    df["cqr_covered"] = (
+        (df["bikes_total"] >= df["cqr_q10"]) & (df["bikes_total"] <= df["cqr_q90"])
+    ).astype(float) * 100.0
 
-    site_cov = df.groupby("site_name")["covered"].mean().sort_values()
+    site_cov = df.groupby("site_name")["cqr_covered"].mean().sort_values()
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), dpi=150, gridspec_kw={"width_ratios": [1.5, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), dpi=150, gridspec_kw={"width_ratios": [1.45, 1.05]})
 
-    # Left panel: site-level coverage distribution
+    # Left panel: site-level CQR coverage distribution
     axes[0].barh(range(len(site_cov)), site_cov.values, color="#0ea5e9", alpha=0.85)
     axes[0].axvline(80.0, color="#dc2626", linestyle="--", linewidth=1.3, label="Nominal Target (80%)")
     axes[0].set_yticks(range(len(site_cov)))
     axes[0].set_yticklabels(site_cov.index, fontsize=7.5)
     axes[0].set_xlim(0, 105)
     axes[0].set_xlabel("Empirical Coverage (%)")
-    axes[0].set_title("80% Interval Coverage by Site", fontsize=11, fontweight="bold")
+    axes[0].set_title("Conformal 80% Interval Coverage by Site (CQR)", fontsize=11, fontweight="bold")
     axes[0].grid(True, axis="x", alpha=0.25)
     axes[0].legend(loc="lower right", fontsize=8.5)
 
-    # Right panel: regime-level coverage
-    regime_labels = ["Workdays", "Weekends", "Public Holidays", "Dry Days", "Rainy Days"]
-    regime_vals = [
-        df.loc[(df["is_weekend"] == 0) & (df["is_holiday"] == 0), "covered"].mean(),
-        df.loc[df["is_weekend"] == 1, "covered"].mean(),
-        df.loc[df["is_holiday"] == 1, "covered"].mean(),
-        df.loc[df["is_rainy"] == 0, "covered"].mean(),
-        df.loc[df["is_rainy"] == 1, "covered"].mean(),
+    # Right panel: Raw vs. CQR regime-level coverage
+    regime_labels = ["Workdays", "Weekends", "Holidays", "Dry Days", "Rainy Days"]
+    masks = [
+        (df["is_weekend"] == 0) & (df["is_holiday"] == 0),
+        df["is_weekend"] == 1,
+        df["is_holiday"] == 1,
+        df["is_rainy"] == 0,
+        df["is_rainy"] == 1,
     ]
-    bars = axes[1].bar(regime_labels, regime_vals, color="#2563eb", alpha=0.85, width=0.55)
-    axes[1].axhline(80.0, color="#dc2626", linestyle="--", linewidth=1.3, label="Nominal Target (80%)")
-    axes[1].set_ylim(0, 105)
-    axes[1].set_ylabel("Empirical Coverage (%)")
-    axes[1].set_title("Coverage by Calendar & Weather Regime", fontsize=11, fontweight="bold")
-    axes[1].tick_params(axis="x", rotation=25)
-    axes[1].grid(True, axis="y", alpha=0.25)
+    raw_vals = [df.loc[m, "raw_covered"].mean() for m in masks]
+    cqr_vals = [df.loc[m, "cqr_covered"].mean() for m in masks]
 
-    for bar, val in zip(bars, regime_vals):
-        axes[1].text(bar.get_x() + bar.get_width() / 2, val + 1.8, f"{val:.1f}%", ha="center", fontsize=8.5)
+    x = np.arange(len(regime_labels))
+    w = 0.36
+    b1 = axes[1].bar(x - w / 2, raw_vals, width=w, color="#9ca3af", label="Raw Quantile")
+    b2 = axes[1].bar(x + w / 2, cqr_vals, width=w, color="#2563eb", label="Conformal (CQR)")
+    axes[1].axhline(80.0, color="#dc2626", linestyle="--", linewidth=1.3, label="Target (80%)")
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(regime_labels, rotation=20)
+    axes[1].set_ylim(0, 108)
+    axes[1].set_ylabel("Empirical Coverage (%)")
+    axes[1].set_title("Coverage by Regime: Raw vs. Conformal (CQR)", fontsize=11, fontweight="bold")
+    axes[1].grid(True, axis="y", alpha=0.25)
+    axes[1].legend(loc="lower right", fontsize=8)
+
+    for bar, val in zip(b2, cqr_vals):
+        axes[1].text(bar.get_x() + bar.get_width() / 2, val + 1.5, f"{val:.0f}%", ha="center", fontsize=8)
 
     fig.tight_layout()
     fig.savefig(out_path)

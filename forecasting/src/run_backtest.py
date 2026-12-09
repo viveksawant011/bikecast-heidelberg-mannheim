@@ -3,12 +3,11 @@ Single-command reproducible backtest runner for BikeCast.
 Executes:
 1. Expanding-window rolling-origin backtest across Q4 2025 (Oct, Nov, Dec 2025 folds)
 2. Final out-of-time evaluation on Jan 2026 hold-out data
-3. Exports metrics tables and 3 figures strictly to forecasting/results/
+3. Exports metrics tables (including Raw vs. Conformal CQR intervals) and 3 figures to forecasting/results/
 """
 
 from pathlib import Path
 import sys
-import numpy as np
 import pandas as pd
 
 SRC_DIR = Path(__file__).resolve().parent
@@ -26,6 +25,7 @@ from evaluate import (
 )
 from features import build_features, load_raw_model_tables
 from models import (
+    fit_predict_conformal_quantiles,
     fit_predict_ets_per_site,
     fit_predict_gbdt,
     fit_predict_quantiles,
@@ -60,7 +60,6 @@ def run_all() -> None:
     fold_metric_rows = []
 
     for fold_name, train_end, test_start, test_end in EXPANDING_FOLDS:
-        # Recompute features with train_end cutoff so site_scale never leaks future targets
         feat_df = build_features(raw_df, train_end=train_end)
 
         train_df = feat_df.loc[feat_df["date"] <= pd.Timestamp(train_end)].copy()
@@ -89,11 +88,17 @@ def run_all() -> None:
         # 4. Global Gradient Boosting
         preds["GBDT_Global"] = fit_predict_gbdt(train_df, test_df)
 
-        # 5. Quantile Gradient Boosting (10%, 50%, 90%)
+        # 5. Raw Quantile Gradient Boosting (10%, 50%, 90%)
         q_preds = fit_predict_quantiles(train_df, test_df)
         preds["q10"] = q_preds["q10"]
         preds["Quantile_q50"] = q_preds["q50"]
         preds["q90"] = q_preds["q90"]
+
+        # 6. Conformalized Quantile Regression (CQR, 30-day chronological calibration)
+        cqr_preds = fit_predict_conformal_quantiles(train_df, test_df, cal_days=30, alpha=0.20)
+        preds["cqr_q10"] = cqr_preds["cqr_q10"]
+        preds["cqr_q50"] = cqr_preds["cqr_q50"]
+        preds["cqr_q90"] = cqr_preds["cqr_q90"]
 
         fold_predictions.append(preds)
 
@@ -104,7 +109,6 @@ def run_all() -> None:
 
     all_preds = pd.concat(fold_predictions, ignore_index=True)
 
-    # Aggregate summaries: Rolling Backtest (Oct–Dec 2025) vs. Jan 2026 Hold-Out
     rolling_df = all_preds.loc[all_preds["fold"] != "Holdout_Jan2026"]
     holdout_df = all_preds.loc[all_preds["fold"] == "Holdout_Jan2026"]
 
@@ -128,30 +132,40 @@ def run_all() -> None:
     summary_df = pd.DataFrame(summary_rows)
     fold_detail_df = pd.DataFrame(fold_metric_rows)
 
-    # Quantile interval calibration summary
+    # Quantile interval calibration summary (Raw vs. Conformalized CQR)
     q_rows = []
-    for split_label, sub_df in [("Rolling_Q4_2025", rolling_df), ("Holdout_Jan2026", holdout_df), ("All_Eval_Oct25_Jan26", all_preds)]:
-        q_scores = compute_quantile_metrics(
-            sub_df["bikes_total"].to_numpy(),
+    for split_label, sub_df in [
+        ("Rolling_Q4_2025", rolling_df),
+        ("Holdout_Jan2026", holdout_df),
+        ("All_Eval_Oct25_Jan26", all_preds),
+    ]:
+        y_eval = sub_df["bikes_total"].to_numpy()
+        raw_q = compute_quantile_metrics(
+            y_eval,
             sub_df["q10"].to_numpy(),
             sub_df["Quantile_q50"].to_numpy(),
             sub_df["q90"].to_numpy(),
         )
-        q_rows.append({"evaluation_window": split_label, **q_scores})
+        q_rows.append({"evaluation_window": split_label, "method": "Raw_Quantile_GBDT", **raw_q})
+
+        cqr_q = compute_quantile_metrics(
+            y_eval,
+            sub_df["cqr_q10"].to_numpy(),
+            sub_df["cqr_q50"].to_numpy(),
+            sub_df["cqr_q90"].to_numpy(),
+        )
+        q_rows.append({"evaluation_window": split_label, "method": "Conformal_CQR_GBDT", **cqr_q})
     quantile_df = pd.DataFrame(q_rows)
 
-    # Breakdowns by site and regime across full out-of-sample evaluation window
     site_df = evaluate_by_site(all_preds, ["Naive_LastWeek", "Ridge_CalendarWeather", "ETS_PerSite", "GBDT_Global"])
     regime_df = evaluate_by_regime(all_preds, ["Naive_LastWeek", "Ridge_CalendarWeather", "ETS_PerSite", "GBDT_Global"])
 
-    # Save CSV artifacts
     summary_df.to_csv(RESULTS_DIR / "metrics_summary.csv", index=False)
     fold_detail_df.to_csv(RESULTS_DIR / "metrics_by_fold.csv", index=False)
     quantile_df.to_csv(RESULTS_DIR / "quantile_calibration.csv", index=False)
     site_df.to_csv(RESULTS_DIR / "metrics_by_site.csv", index=False)
     regime_df.to_csv(RESULTS_DIR / "metrics_by_regime.csv", index=False)
 
-    # Generate figures
     busiest_label = plot_forecast_vs_actual(all_preds, RESULTS_DIR / "fig1_forecast_vs_actual.png")
     plot_error_by_site(site_df, RESULTS_DIR / "fig2_error_by_site.png")
     plot_quantile_coverage(all_preds, RESULTS_DIR / "fig3_quantile_coverage.png")

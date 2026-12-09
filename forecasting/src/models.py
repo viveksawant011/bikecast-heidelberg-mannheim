@@ -4,7 +4,7 @@ Forecasting models for BikeCast:
 2. Ridge regression on calendar + weather features (linear benchmark)
 3. Global Gradient Boosting across all sites (LightGBM with HistGradientBoosting fallback)
 4. Classical per-site Holt-Winters ETS (statsmodels)
-5. Quantile Gradient Boosting (10%, 50%, 90%) for 80% prediction intervals
+5. Quantile Gradient Boosting (10%, 50%, 90%) + Conformalized Quantile Regression (CQR)
 """
 
 import warnings
@@ -146,7 +146,6 @@ def fit_predict_ets_per_site(train_df: pd.DataFrame, test_df: pd.DataFrame) -> n
             preds_series.loc[test_site_sorted.index] = test_site_sorted["lag_7"].to_numpy()
             continue
 
-        # Reindex training series to contiguous daily frequency so period=7 stays aligned
         full_idx = pd.date_range(train_site["date"].min(), train_site["date"].max(), freq="D")
         y_train = (
             train_site.set_index("date")[TARGET_COL]
@@ -156,7 +155,6 @@ def fit_predict_ets_per_site(train_df: pd.DataFrame, test_df: pd.DataFrame) -> n
             .ffill()
         )
 
-        # Forecast horizon up to the furthest date in test_site
         max_test_date = test_site_sorted["date"].max()
         horizon = (max_test_date - full_idx[-1]).days
         if horizon <= 0:
@@ -184,7 +182,6 @@ def fit_predict_ets_per_site(train_df: pd.DataFrame, test_df: pd.DataFrame) -> n
                     ).fit(optimized=True)
                 fc = ets.forecast(horizon)
             except Exception:
-                # Fallback to simple weekly seasonal naive if optimization fails on sparse site
                 last_7 = y_train.iloc[-7:].to_numpy()
                 repeats = int(np.ceil(horizon / 7))
                 fc_vals = np.tile(last_7, repeats)[:horizon]
@@ -203,8 +200,8 @@ def fit_predict_quantiles(
     quantiles: tuple[float, float, float] = (0.10, 0.50, 0.90),
 ) -> dict[str, np.ndarray]:
     """
-    Fit quantile gradient boosting models (10%, 50%, 90%) to produce median point forecasts
-    and calibrated 80% prediction intervals [q10, q90].
+    Fit raw quantile gradient boosting models (10%, 50%, 90%) to produce median point forecasts
+    and uncalibrated 80% prediction intervals [q10, q90].
     """
     X_train = _prepare_gbdt_X(train_df)
     X_test = _prepare_gbdt_X(test_df)
@@ -221,4 +218,55 @@ def fit_predict_quantiles(
         "q10": stacked[0],
         "q50": stacked[1],
         "q90": stacked[2],
+    }
+
+
+def fit_predict_conformal_quantiles(
+    train_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    cal_days: int = 30,
+    alpha: float = 0.20,
+) -> dict[str, np.ndarray]:
+    """
+    Conformalized Quantile Regression (CQR, Romano et al. 2019):
+    1. Hold out the final `cal_days` of `train_df` as a chronological calibration window.
+    2. Fit quantile GBDT models (10%, 50%, 90%) on the proper training subset.
+    3. Compute conformity scores E_i = max(q10_i - y_i, y_i - q90_i) on the calibration window.
+    4. Adjust test intervals by the finite-sample (1 - alpha) empirical quantile of E_i.
+    """
+    max_train_date = train_df["date"].max()
+    cal_start = max_train_date - pd.Timedelta(days=cal_days - 1)
+
+    proper_train = train_df.loc[train_df["date"] < cal_start].copy()
+    cal_df = train_df.loc[train_df["date"] >= cal_start].copy()
+
+    if proper_train.empty or cal_df.empty:
+        raw = fit_predict_quantiles(train_df, test_df)
+        return {
+            "cqr_q10": raw["q10"],
+            "cqr_q50": raw["q50"],
+            "cqr_q90": raw["q90"],
+            "cqr_margin": np.array(0.0),
+        }
+
+    cal_preds = fit_predict_quantiles(proper_train, cal_df)
+    test_preds = fit_predict_quantiles(proper_train, test_df)
+
+    y_cal = cal_df[TARGET_COL].to_numpy(dtype=float)
+    scores = np.maximum(cal_preds["q10"] - y_cal, y_cal - cal_preds["q90"])
+
+    n = len(scores)
+    q_level = min(1.0, np.ceil((n + 1) * (1.0 - alpha)) / n)
+    margin = float(np.quantile(scores, q_level, method="higher"))
+
+    cqr_q10 = np.clip(test_preds["q10"] - margin, 0.0, None)
+    cqr_q50 = np.clip(test_preds["q50"], 0.0, None)
+    cqr_q90 = np.clip(test_preds["q90"] + margin, 0.0, None)
+
+    stacked = np.sort(np.vstack([cqr_q10, cqr_q50, cqr_q90]), axis=0)
+    return {
+        "cqr_q10": stacked[0],
+        "cqr_q50": stacked[1],
+        "cqr_q90": stacked[2],
+        "cqr_margin": np.array(margin),
     }
